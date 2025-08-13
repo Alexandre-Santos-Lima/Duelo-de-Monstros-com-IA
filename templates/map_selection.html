@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Select Battle Arena{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-info text-white">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-map me-2"></i>Choose Battle Arena
+                </h3>
+                <small>Select the battlefield for your epic encounter</small>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('select_map') }}">
+                    <div class="row">
+                        {% for id, map in maps.items() %}
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="map-card">
+                                <input type="radio" name="map_id" value="{{ map.id }}" id="map_{{ map.id }}" class="map-radio">
+                                <label for="map_{{ map.id }}" class="map-label">
+                                    <div class="card h-100 border-2">
+                                        <div class="card-body text-center">
+                                            <div class="map-background mb-3">{{ map.background }}</div>
+                                            <h5 class="card-title">{{ map.name }}</h5>
+                                            <p class="card-text text-muted">{{ map.description }}</p>
+                                            
+                                            <div class="map-effect mt-3">
+                                                <div class="effect-badge">
+                                                    <i class="fas fa-magic text-warning"></i>
+                                                    <small class="text-muted d-block">Special Effect:</small>
+                                                    <span class="fw-bold">{{ map.effect }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <!-- Random Selection Option -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="map-card">
+                                <input type="radio" name="map_id" value="random" id="map_random" class="map-radio">
+                                <label for="map_random" class="map-label">
+                                    <div class="card h-100 border-2 border-warning">
+                                        <div class="card-body text-center d-flex flex-column justify-content-center">
+                                            <div class="map-background mb-3">🎲</div>
+                                            <h5 class="card-title text-warning">Random Arena</h5>
+                                            <p class="card-text text-muted">
+                                                Surprise battlefield!<br>
+                                                <small>A random arena will be chosen for the battle.</small>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('ai_selection') }}" class="btn btn-outline-secondary me-2">
+                            <i class="fas fa-arrow-left me-2"></i>Back
+                        </a>
+                        <button type="submit" class="btn btn-info btn-lg" id="continue-btn" disabled>
+                            <i class="fas fa-play me-2"></i>Start Battle!
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const radios = document.querySelectorAll('.map-radio');
+    const continueBtn = document.getElementById('continue-btn');
+    
+    radios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            continueBtn.disabled = false;
+            
+            // Remove selected class from all cards
+            document.querySelectorAll('.map-label .card').forEach(card => {
+                card.classList.remove('border-success', 'bg-success', 'bg-opacity-10');
+            });
+            
+            // Add selected class to chosen card
+            if (this.checked) {
+                const label = this.nextElementSibling;
+                const card = label.querySelector('.card');
+                card.classList.add('border-success', 'bg-success', 'bg-opacity-10');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

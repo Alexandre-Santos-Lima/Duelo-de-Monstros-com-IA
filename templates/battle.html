@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}Battle Arena{% endblock %}
+
+{% block content %}
+<div class="battle-screen">
+    <!-- Battle Arena Header -->
+    <div class="card border-0 shadow mb-4">
+        <div class="card-header bg-warning text-dark">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h4 class="mb-0">
+                        <i class="fas fa-swords"></i> Battle Arena: {{ selected_map.name }}
+                    </h4>
+                    <small>Round {{ round_number }}</small>
+                </div>
+                <div class="col-auto">
+                    <span class="badge bg-dark fs-6">{{ selected_map.background }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Battle Field -->
+    <div class="row mb-4">
+        <!-- Player Pokémon -->
+        <div class="col-md-5">
+            <div class="pokemon-battle-card player-side">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user me-2"></i>{{ player_pokemon.name }}
+                        </h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="pokemon-sprite-battle mb-3">{{ player_pokemon.sprite }}</div>
+                        <div class="hp-section">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold">HP</span>
+                                <span class="text-success fw-bold">{{ player_hp }}/{{ player_pokemon.hp }}</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" 
+                                     style="width: {{ (player_hp / player_pokemon.hp * 100) }}%"></div>
+                            </div>
+                        </div>
+                        <div class="pokemon-type mt-3">
+                            <span class="badge bg-{{ 'danger' if player_pokemon.type == 'Fire' else 'primary' if player_pokemon.type == 'Water' else 'warning' if player_pokemon.type == 'Electric' else 'secondary' if player_pokemon.type == 'Ground' else 'dark' }}">
+                                {{ player_pokemon.type }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VS Section -->
+        <div class="col-md-2 text-center d-flex align-items-center justify-content-center">
+            <div class="vs-section">
+                <div class="vs-text">⚔️</div>
+                <div class="text-muted">
+                    <small>{{ "Your Turn" if turn == "player" else "AI Turn" }}</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Pokémon -->
+        <div class="col-md-5">
+            <div class="pokemon-battle-card ai-side">
+                <div class="card border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-robot me-2"></i>{{ ai_pokemon.name }}
+                        </h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="pokemon-sprite-battle mb-3">{{ ai_pokemon.sprite }}</div>
+                        <div class="hp-section">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold">HP</span>
+                                <span class="text-danger fw-bold">{{ ai_hp }}/{{ ai_pokemon.hp }}</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" 
+                                     style="width: {{ (ai_hp / ai_pokemon.hp * 100) }}%"></div>
+                            </div>
+                        </div>
+                        <div class="pokemon-type mt-3">
+                            <span class="badge bg-{{ 'danger' if ai_pokemon.type == 'Fire' else 'primary' if ai_pokemon.type == 'Water' else 'warning' if ai_pokemon.type == 'Electric' else 'secondary' if ai_pokemon.type == 'Ground' else 'dark' }}">
+                                {{ ai_pokemon.type }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Battle Actions -->
+    {% if turn == 'player' %}
+    <div class="card border-0 shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-fist-raised me-2"></i>Choose Your Action
+            </h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('player_action') }}">
+                <div class="row">
+                    <!-- Defense Option -->
+                    <div class="col-md-3 mb-3">
+                        <button type="submit" name="action" value="defend" class="btn btn-outline-secondary w-100 h-100 action-btn">
+                            <div class="action-content">
+                                <i class="fas fa-shield-alt fa-2x mb-2 text-secondary"></i>
+                                <div class="fw-bold">Defend</div>
+                                <small class="text-muted">Reduce incoming damage</small>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- Attack Options -->
+                    {% for i in range(3) %}
+                    <div class="col-md-3 mb-3">
+                        <button type="submit" name="action" value="attack_{{ i }}" class="btn btn-outline-danger w-100 h-100 action-btn">
+                            <div class="action-content">
+                                <i class="fas fa-bolt fa-2x mb-2 text-danger"></i>
+                                <div class="fw-bold">{{ player_pokemon.attacks[i].name }}</div>
+                                <div class="badge bg-danger mb-1">{{ player_pokemon.attacks[i].power }} Power</div>
+                                <small class="text-muted">{{ player_pokemon.attacks[i].description }}</small>
+                            </div>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="card border-0 shadow mb-4">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-robot me-2"></i>AI is thinking...
+            </h5>
+        </div>
+        <div class="card-body text-center">
+            <div class="spinner-border text-danger me-2" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <span>AI is choosing its next move...</span>
+            <div class="mt-3">
+                <a href="{{ url_for('ai_turn') }}" class="btn btn-danger">
+                    <i class="fas fa-play me-2"></i>Process AI Turn
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Battle Log -->
+    <div class="card border-0 shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-scroll me-2"></i>Battle Log
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="battle-log">
+                {% if battle_log %}
+                    {% for entry in battle_log[-8:] %}
+                    <div class="log-entry">
+                        <i class="fas fa-chevron-right text-muted me-2"></i>
+                        {{ entry }}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="text-muted text-center">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Battle is about to begin...
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Effect Info -->
+    <div class="card border-0 shadow mt-4">
+        <div class="card-body">
+            <div class="text-center text-muted">
+                <i class="fas fa-magic text-warning me-2"></i>
+                <small><strong>Arena Effect:</strong> {{ selected_map.effect }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects to action buttons
+    const actionButtons = document.querySelectorAll('.action-btn');
+    actionButtons.forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.classList.add('shadow-sm', 'scale-105');
+        });
+        btn.addEventListener('mouseleave', function() {
+            this.classList.remove('shadow-sm', 'scale-105');
+        });
+    });
+
+    // Auto-scroll battle log to bottom
+    const battleLog = document.querySelector('.battle-log');
+    if (battleLog) {
+        battleLog.scrollTop = battleLog.scrollHeight;
+    }
+});
+</script>
+{% endblock %}

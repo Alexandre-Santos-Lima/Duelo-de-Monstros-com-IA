@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Select Your Pokémon{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-user me-2"></i>Choose Your Pokémon
+                </h3>
+                <small>Select your fighter for the upcoming battle</small>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('select_player_pokemon') }}">
+                    <div class="row">
+                        {% for id, pokemon in pokemon.items() %}
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="pokemon-card">
+                                <input type="radio" name="pokemon_id" value="{{ pokemon.id }}" id="pokemon_{{ pokemon.id }}" class="pokemon-radio">
+                                <label for="pokemon_{{ pokemon.id }}" class="pokemon-label">
+                                    <div class="card h-100 border-2">
+                                        <div class="card-body text-center">
+                                            <div class="pokemon-sprite-large mb-3">{{ pokemon.sprite }}</div>
+                                            <h5 class="card-title">{{ pokemon.name }}</h5>
+                                            <span class="badge bg-{{ 'danger' if pokemon.type == 'Fire' else 'primary' if pokemon.type == 'Water' else 'warning' if pokemon.type == 'Electric' else 'secondary' if pokemon.type == 'Ground' else 'dark' }} mb-2">
+                                                {{ pokemon.type }}
+                                            </span>
+                                            <p class="card-text small text-muted">{{ pokemon.description }}</p>
+                                            
+                                            <div class="stats-section">
+                                                <div class="row text-center">
+                                                    <div class="col-6">
+                                                        <div class="stat-item">
+                                                            <i class="fas fa-heart text-danger"></i>
+                                                            <div class="stat-value">{{ pokemon.hp }}</div>
+                                                            <small class="text-muted">HP</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <div class="stat-item">
+                                                            <i class="fas fa-fist-raised text-warning"></i>
+                                                            <div class="stat-value">{{ pokemon.strength }}</div>
+                                                            <small class="text-muted">Power</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="attacks-preview mt-3">
+                                                <small class="text-muted d-block mb-2">Attacks:</small>
+                                                {% for attack in pokemon.attacks %}
+                                                <div class="attack-item">
+                                                    <span class="attack-name">{{ attack.name }}</span>
+                                                    <span class="badge bg-outline-secondary ms-1">{{ attack.power }}</span>
+                                                </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <!-- Random Selection Option -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="pokemon-card">
+                                <input type="radio" name="pokemon_id" value="random" id="pokemon_random" class="pokemon-radio">
+                                <label for="pokemon_random" class="pokemon-label">
+                                    <div class="card h-100 border-2 border-warning">
+                                        <div class="card-body text-center d-flex flex-column justify-content-center">
+                                            <div class="pokemon-sprite-large mb-3">🎲</div>
+                                            <h5 class="card-title text-warning">Random Selection</h5>
+                                            <p class="card-text text-muted">
+                                                Let fate choose your Pokémon!<br>
+                                                <small>A random Pokémon will be selected for you.</small>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg" id="continue-btn" disabled>
+                            <i class="fas fa-arrow-right me-2"></i>Continue to AI Selection
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const radios = document.querySelectorAll('.pokemon-radio');
+    const continueBtn = document.getElementById('continue-btn');
+    
+    radios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            continueBtn.disabled = false;
+            
+            // Remove selected class from all cards
+            document.querySelectorAll('.pokemon-label .card').forEach(card => {
+                card.classList.remove('border-success', 'bg-success', 'bg-opacity-10');
+            });
+            
+            // Add selected class to chosen card
+            if (this.checked) {
+                const label = this.nextElementSibling;
+                const card = label.querySelector('.card');
+                card.classList.add('border-success', 'bg-success', 'bg-opacity-10');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

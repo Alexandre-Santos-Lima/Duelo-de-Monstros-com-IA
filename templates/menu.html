@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Pokémon Battle - Main Menu{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body text-center p-5">
+                <div class="mb-4">
+                    <h1 class="display-4 fw-bold text-primary">
+                        <i class="fas fa-bolt"></i> Pokémon Battle Arena
+                    </h1>
+                    <p class="lead text-muted mt-3">
+                        Choose your Pokémon and engage in epic turn-based battles!
+                    </p>
+                </div>
+
+                <div class="battle-preview mb-4">
+                    <div class="row">
+                        <div class="col-4 text-center">
+                            <div class="pokemon-sprite">🔥</div>
+                            <small class="text-muted">Fire</small>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div class="vs-indicator">⚔️</div>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div class="pokemon-sprite">🌊</div>
+                            <small class="text-muted">Water</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-features mb-4">
+                    <div class="row text-start">
+                        <div class="col-md-6">
+                            <div class="feature-item">
+                                <i class="fas fa-fist-raised text-warning me-2"></i>
+                                <span>5 Unique Pokémon</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-map text-info me-2"></i>
+                                <span>Multiple Battle Arenas</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-item">
+                                <i class="fas fa-brain text-success me-2"></i>
+                                <span>Strategic AI Opponent</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt text-secondary me-2"></i>
+                                <span>Attack & Defense System</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 col-8 mx-auto">
+                    <a href="{{ url_for('player_selection') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play me-2"></i>Start Battle
+                    </a>
+                </div>
+
+                <div class="mt-4 text-muted">
+                    <small>
+                        <i class="fas fa-info-circle me-1"></i>
+                        Turn-based combat • Choose your strategy wisely
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

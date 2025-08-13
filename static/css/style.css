@@ -1,0 +1,262 @@
+/* Custom styles for Pokémon Battle Game */
+
+/* Pokemon Selection Styles */
+.pokemon-radio {
+    display: none;
+}
+
+.pokemon-label {
+    cursor: pointer;
+    display: block;
+}
+
+.pokemon-card {
+    transition: transform 0.2s ease;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-5px);
+}
+
+.pokemon-sprite {
+    font-size: 3rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.pokemon-sprite-large {
+    font-size: 4rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.pokemon-sprite-battle {
+    font-size: 5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Stats display */
+.stat-item {
+    padding: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--bs-primary);
+}
+
+/* Attack preview */
+.attack-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.attack-item:last-child {
+    border-bottom: none;
+}
+
+.attack-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Map Selection */
+.map-radio {
+    display: none;
+}
+
+.map-label {
+    cursor: pointer;
+    display: block;
+}
+
+.map-card {
+    transition: transform 0.2s ease;
+}
+
+.map-card:hover {
+    transform: translateY(-5px);
+}
+
+.map-background {
+    font-size: 4rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.effect-badge {
+    padding: 1rem;
+    background: rgba(var(--bs-warning-rgb), 0.1);
+    border-radius: 0.5rem;
+    border: 1px solid rgba(var(--bs-warning-rgb), 0.2);
+}
+
+/* Battle Screen */
+.battle-screen {
+    min-height: 80vh;
+}
+
+.pokemon-battle-card {
+    transition: all 0.3s ease;
+}
+
+.pokemon-battle-card:hover {
+    transform: scale(1.02);
+}
+
+.vs-section {
+    font-size: 2rem;
+    text-align: center;
+}
+
+.vs-text {
+    font-size: 3rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* HP Progress bars */
+.hp-section .progress {
+    height: 1rem;
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Action buttons */
+.action-btn {
+    min-height: 120px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.action-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Battle Log */
+.battle-log {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: rgba(0,0,0,0.05);
+    border-radius: 0.5rem;
+}
+
+.battle-log-final {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+.log-entry {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    animation: slideIn 0.5s ease;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Game Over Screen */
+.pokemon-summary {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: rgba(var(--bs-light-rgb), 0.05);
+}
+
+.vs-final {
+    font-size: 3rem;
+}
+
+/* Menu Screen */
+.battle-preview .pokemon-sprite {
+    font-size: 2.5rem;
+}
+
+.vs-indicator {
+    font-size: 2rem;
+    color: var(--bs-warning);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .pokemon-sprite-battle {
+        font-size: 3rem;
+    }
+    
+    .action-btn {
+        min-height: 100px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .map-background {
+        font-size: 3rem;
+    }
+    
+    .pokemon-sprite-large {
+        font-size: 3rem;
+    }
+}
+
+/* Dark theme enhancements */
+[data-bs-theme="dark"] .card {
+    background-color: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.1);
+}
+
+[data-bs-theme="dark"] .action-btn {
+    background-color: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.2);
+}
+
+[data-bs-theme="dark"] .action-btn:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Utility classes */
+.scale-105 {
+    transform: scale(1.05);
+}
+
+/* Animation for selected cards */
+.pokemon-label .card.border-success,
+.map-label .card.border-success {
+    animation: selectPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes selectPulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(25, 135, 84, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(25, 135, 84, 0.6); }
+}
